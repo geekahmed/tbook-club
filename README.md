@@ -69,7 +69,7 @@ Add them in **Settings → Secrets and variables → Actions → Variables**. Th
 | Variable | Meaning |
 | --- | --- |
 | `CUSTOM_DOMAIN` | For example `club.example.com`. Leave unset to use `github.io`. |
-| `SUBMISSIONS_URL` | HTTPS address of your forms backend (see below). |
+| `SUBMISSIONS_URL` | Optional. Where the forms post. Defaults to the Formspree form in the workflow (see below). |
 | `PAYMENTS_ENABLED` | `true` only when your backend returns real checkout links. |
 | `CONTACT_EMAIL`, `WHATSAPP_NUMBER` | Public contact details. WhatsApp: digits only with country code, like `201001234567`. |
 | `INSTAGRAM_URL`, `FACEBOOK_URL`, `LINKEDIN_URL` | Full profile addresses. |
@@ -119,28 +119,46 @@ Put real photos in `public/photos/`. Set `siteConfig.photos.hero` for the hero a
 
 There are five forms: join the club, event sign-up, book suggestion, partnership request and contact. The browser validates them, then sends them straight to the address in `NEXT_PUBLIC_SUBMISSIONS_URL`. **Without that address the forms tell visitors that sending is not available yet and point to WhatsApp or email. Nothing is faked.**
 
-Because the site cannot keep secrets, the receiving backend must do its own work: check the data again, rate-limit, store it, send emails, and hold any payment keys. Good fits: a small serverless function, Google Apps Script, Make or Zapier, Airtable, or your own API.
+### Formspree (the default)
 
-The single place in the website that knows this contract is [`src/components/forms/use-submit.ts`](src/components/forms/use-submit.ts).
+The workflow is set up to use the Formspree form `https://formspree.io/f/xbgyzgwy`. A Formspree form address is public by design, so it is safe in the website. To use a different form, set the `SUBMISSIONS_URL` repository variable.
 
-**Request:** `POST` to your URL with `Content-Type: application/json`:
+The site posts to Formspree with a plain `fetch` call rather than the `@formspree/react` package. All five forms already share one submit hook with their own validation, honeypot and status handling, and the package would add a dependency without adding anything they need.
+
+Every submission arrives as a flat set of fields. `kind` says which form it came from (`registration`, `event-registration`, `book-suggestion`, `partnership`, `contact`), and the email subject is `T-Book Club: <kind>`, so partnership requests stay apart from membership registrations in your inbox. Lists such as technical interests are joined with commas.
+
+Set these up in the Formspree dashboard:
+
+- **Allowed domains.** Restrict the form to your site's domain so others can't post to it. Add `localhost` only while testing.
+- **Spam protection.** Turn on Formspree's spam filtering. The forms also carry a hidden honeypot field.
+- **Notifications.** Add the email addresses that should receive submissions. Submit once yourself to confirm the form.
+- **Plan limits.** Free plans cap monthly submissions. Check the limit against your expected sign-ups.
+
+What Formspree does not do: it does not create payment checkouts or track membership status. It stores messages and emails them to you. The confirmation screen therefore shows "interest received" and "payment not started". It never says anything is paid or confirmed. To take payments later, put a small backend in front (the contract below) and point `SUBMISSIONS_URL` at it.
+
+### Using your own backend instead
+
+The single place in the website that knows this contract is [`src/components/forms/use-submit.ts`](src/components/forms/use-submit.ts). A backend holds secrets and does the checks the browser can't: re-validate the data, rate-limit, store it, send emails, and hold any payment keys. Good fits: a small serverless function, Google Apps Script, Make or Zapier, Airtable.
+
+**Request:** `POST` to your URL with `Content-Type: application/json` and a flat body:
 
 ```json
 {
+  "_subject": "T-Book Club: registration",
   "kind": "registration",
   "submittedAt": "2026-12-20T18:00:00.000Z",
-  "data": { "fullName": "…", "email": "…", "plan": "monthly", "…": "…" }
+  "fullName": "…",
+  "email": "…",
+  "plan": "monthly"
 }
 ```
-
-`kind` is one of `registration`, `event-registration`, `book-suggestion`, `partnership`, `contact`. Partnership requests are kept apart from membership registrations by `kind`.
 
 **Response:**
 
 | Status | Meaning on the website |
 | --- | --- |
 | `2xx` + optional JSON `{ "reference", "registrationStatus", "paymentStatus", "checkoutUrl" }` | Success. Missing fields default to `interest_received` and `not_started`. |
-| `422` + `{ "fields": { "email": "email" } }` | Highlights the fields named. Codes: `required`, `email`, `phone`, `tooLong`, `terms`, `invalid`. |
+| `422` or `400` + `{ "fields": { "email": "email" } }`, or Formspree's `{ "errors": [{ "field", "code" }] }` | Highlights the fields named. Codes: `required`, `email`, `phone`, `tooLong`, `terms`, `invalid`. |
 | `429` | "Too many submissions" message. |
 | anything else, or no answer | "Something went wrong" message. Never shown as success. |
 

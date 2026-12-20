@@ -75,7 +75,8 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ steps.site.outputs.url }}
           NEXT_PUBLIC_BASE_PATH: ${{ steps.site.outputs.base_path }}
           # Public values only. Everything NEXT_PUBLIC_* ends up in the browser.
-          NEXT_PUBLIC_SUBMISSIONS_URL: ${{ vars.SUBMISSIONS_URL }}
+          # A Formspree form address is public by design. Set the SUBMISSIONS_URL variable to use another one.
+          NEXT_PUBLIC_SUBMISSIONS_URL: ${{ vars.SUBMISSIONS_URL || 'https://formspree.io/f/xbgyzgwy' }}
           NEXT_PUBLIC_PAYMENTS_ENABLED: ${{ vars.PAYMENTS_ENABLED }}
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.WHATSAPP_NUMBER }}
