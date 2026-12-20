@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/*
+  Brand tokens. Change the colours here and the whole site follows,
+  including the logo (which uses currentColor and these variables).
+*/
+@theme {
+  --color-cream: #f6efe0;
+  --color-paper: #fbf6ea;
+  --color-sand: #eadfc6;
+  --color-line: #d8cdb3;
+  --color-forest: #1f3a2e;
+  --color-forest-deep: #14261d;
+  --color-forest-soft: #2c5240;
+  --color-sage: #8aa38a;
+  --color-terracotta: #b8512a;
+  --color-terracotta-deep: #9a4021;
+  --color-orange: #d9823f;
+  --color-mustard: #e8a33d;
+  --color-ink: #1d2420;
+  --color-muted: #55604f;
+  --color-walnut: #7a5233;
+
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: var(--font-caveat), "Bradley Hand", "Segoe Print", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--color-cream);
+  /* A very light paper grain, used on the page background only. */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.27  0 0 0 0 0.16  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+section[id],
+article[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-terracotta);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-mustard);
+  color: var(--color-ink);
+}
+
+.font-serif {
+  font-optical-sizing: auto;
+}
+
+/* Slightly lopsided "marker" underline used on a few headline words. */
+.marker {
+  background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--color-mustard) 55%, transparent) 62% 90%, transparent 90%);
+  padding-inline: 0.12em;
+  margin-inline-end: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* A piece of masking tape holding something to the page. */
+.tape::before {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  inset-inline-start: 50%;
+  width: 5.5rem;
+  height: 1.6rem;
+  transform: translateX(-50%) rotate(-3deg);
+  background: color-mix(in srgb, var(--color-mustard) 55%, var(--color-paper));
+  opacity: 0.85;
+  clip-path: polygon(2% 8%, 8% 0, 14% 10%, 20% 0, 98% 6%, 94% 50%, 99% 92%, 90% 100%, 80% 90%, 2% 96%, 6% 50%);
+}
+
+[dir="rtl"] .tape::before {
+  transform: translateX(50%) rotate(3deg);
+}
+
+.paper-shadow {
+  box-shadow: 0 1px 0 rgba(29, 36, 32, 0.08), 0 8px 14px -10px rgba(29, 36, 32, 0.35);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

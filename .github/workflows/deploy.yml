@@ -1,0 +1,153 @@
+name: Build and publish to GitHub Pages
+
+# Every push to main builds the site and publishes the static files to the
+# "production" branch. GitHub Pages then serves that branch.
+# One-time setup is in README.md ("Hosting on GitHub Pages").
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push replaces a deployment that is still waiting, but never cancels one in progress.
+concurrency:
+  group: pages-production
+  cancel-in-progress: false
+
+# Nothing gets more access than it needs. Only the publish job can write.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Work out the site address
+        id: site
+        env:
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          # Optional repository variables. See README.md.
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+        run: |
+          set -euo pipefail
+          repo_name="${REPO#*/}"
+          if [ -n "${CUSTOM_DOMAIN:-}" ]; then
+            # Custom domain: the site lives at the root.
+            echo "url=https://${CUSTOM_DOMAIN}" >> "$GITHUB_OUTPUT"
+            echo "base_path=" >> "$GITHUB_OUTPUT"
+          elif [ "$repo_name" = "${OWNER}.github.io" ]; then
+            # User or organisation site: also at the root.
+            echo "url=https://${OWNER}.github.io" >> "$GITHUB_OUTPUT"
+            echo "base_path=" >> "$GITHUB_OUTPUT"
+          else
+            echo "url=https://${OWNER}.github.io/${repo_name}" >> "$GITHUB_OUTPUT"
+            echo "base_path=/${repo_name}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+
+      - name: Build static site
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ steps.site.outputs.url }}
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.site.outputs.base_path }}
+          # Public values only. Everything NEXT_PUBLIC_* ends up in the browser.
+          NEXT_PUBLIC_SUBMISSIONS_URL: ${{ vars.SUBMISSIONS_URL }}
+          NEXT_PUBLIC_PAYMENTS_ENABLED: ${{ vars.PAYMENTS_ENABLED }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ vars.WHATSAPP_NUMBER }}
+          NEXT_PUBLIC_INSTAGRAM_URL: ${{ vars.INSTAGRAM_URL }}
+          NEXT_PUBLIC_FACEBOOK_URL: ${{ vars.FACEBOOK_URL }}
+          NEXT_PUBLIC_LINKEDIN_URL: ${{ vars.LINKEDIN_URL }}
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+        run: |
+          npm run build
+          test -f out/index.html
+          # A custom domain needs a CNAME file in the published branch.
+          if [ -n "${CUSTOM_DOMAIN:-}" ]; then
+            printf '%s\n' "${CUSTOM_DOMAIN}" > out/CNAME
+          fi
+
+      - name: Keep the built site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: out
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish to the production branch
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only the publish job may write to the repository.
+    permissions:
+      contents: write
+    steps:
+      - name: Download the built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site
+
+      - name: Replace the contents of the production branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          remote="https://github.com/${REPO}.git"
+
+          # Authenticate with a header so the token is never written into a remote URL.
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git_auth() { git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" "$@"; }
+
+          mkdir production
+          cd production
+          git init --quiet --initial-branch=production
+          git remote add origin "$remote"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git_auth ls-remote --exit-code --heads origin production > /dev/null 2>&1; then
+            # Branch exists: continue from its latest commit so history is kept.
+            git_auth fetch --quiet --depth=1 origin production
+            git reset --quiet --soft FETCH_HEAD
+          else
+            echo "The production branch does not exist yet. Creating it."
+          fi
+
+          cp -a ../site/. .
+          git add --all
+          if git diff --cached --quiet && git rev-parse --verify --quiet HEAD > /dev/null; then
+            echo "Nothing changed. Nothing to publish."
+            exit 0
+          fi
+          git commit --quiet --message "Publish ${SOURCE_SHA}"
+          git_auth push origin HEAD:production
