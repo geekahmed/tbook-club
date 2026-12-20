@@ -1,0 +1,25 @@
+2:"$Sreact.fragment"
+3:"/tbook-club/_next/static/chunks/1w_z16fgpwo5e.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:I[22016,["$3"],""]
+b:I[97367,["$3"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$3"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$3"],"$11"]
+13:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"mx-auto w-full max-w-6xl px-5 sm:px-8 py-24 text-center","children":[["$","h1",null,{"className":"font-serif text-4xl font-semibold text-forest sm:text-5xl","children":"We couldn't find that page."}],["$","p",null,{"className":"mt-4 text-lg text-muted","children":"It may have moved, or the link might be a little off."}],["$","$La",null,{"href":"/","children":"Back to the home page","className":"inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.98rem] font-semibold leading-none transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 bg-terracotta text-paper hover:bg-terracotta-deep mt-8"}]]}],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$8"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#1f3a2e"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"T-Book Club — a technical book club in Egypt"}],["$","meta","1",{"name":"description","content":"Tech Book Club is a book club for people who work with technology. We read a book, talk about it over coffee, and spend time with people who like this stuff as much as we do."}],["$","meta","2",{"name":"application-name","content":"T-Book Club"}],["$","link","3",{"rel":"canonical","href":"https://geekahmed.github.io/tbook-club/_not-found/"}],["$","meta","4",{"property":"og:title","content":"T-Book Club — a technical book club in Egypt"}],["$","meta","5",{"property":"og:description","content":"Tech Book Club is a book club for people who work with technology. We read a book, talk about it over coffee, and spend time with people who like this stuff as much as we do."}],["$","meta","6",{"property":"og:url","content":"https://geekahmed.github.io/tbook-club/_not-found/"}],["$","meta","7",{"property":"og:site_name","content":"T-Book Club"}],["$","meta","8",{"property":"og:locale","content":"en_EG"}],["$","meta","9",{"property":"og:image","content":"https://geekahmed.github.io/tbook-club/og.png"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"T-Book Club: good books, good conversations, good company."}],["$","meta","13",{"property":"og:type","content":"website"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"T-Book Club — a technical book club in Egypt"}],["$","meta","16",{"name":"twitter:description","content":"Tech Book Club is a book club for people who work with technology. We read a book, talk about it over coffee, and spend time with people who like this stuff as much as we do."}],["$","meta","17",{"name":"twitter:image","content":"https://geekahmed.github.io/tbook-club/og.png"}],["$","link","18",{"rel":"icon","href":"/tbook-club/icon.svg?icon.3jn2fddz8eri0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L13","19",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":null,"s":"$8"}},"u":"$@15","b":"R8wjmoV9z5b25HprKwmzN"}
+d:null
+15:true
+8:300
+8:C
+6:"$undefined"
+14:"$undefined"
+e:"$undefined"

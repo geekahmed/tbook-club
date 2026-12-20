@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://geekahmed.github.io/tbook-club/sitemap.xml
