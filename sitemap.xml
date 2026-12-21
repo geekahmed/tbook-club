@@ -1,20 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
 <loc>https://geekahmed.github.io/tbook-club/</loc>
-<lastmod>2026-12-20T18:59:36.224Z</lastmod>
+<xhtml:link rel="alternate" hreflang="ar" href="https://geekahmed.github.io/tbook-club/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://geekahmed.github.io/tbook-club/en/" />
+<lastmod>2026-12-21T11:23:21.393Z</lastmod>
+<changefreq>weekly</changefreq>
+<priority>1</priority>
+</url>
+<url>
+<loc>https://geekahmed.github.io/tbook-club/en/</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://geekahmed.github.io/tbook-club/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://geekahmed.github.io/tbook-club/en/" />
+<lastmod>2026-12-21T11:23:21.393Z</lastmod>
 <changefreq>weekly</changefreq>
 <priority>1</priority>
 </url>
 <url>
 <loc>https://geekahmed.github.io/tbook-club/privacy/</loc>
-<lastmod>2026-12-20T18:59:36.224Z</lastmod>
+<xhtml:link rel="alternate" hreflang="ar" href="https://geekahmed.github.io/tbook-club/privacy/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://geekahmed.github.io/tbook-club/en/privacy/" />
+<lastmod>2026-12-21T11:23:21.393Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://geekahmed.github.io/tbook-club/en/privacy/</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://geekahmed.github.io/tbook-club/privacy/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://geekahmed.github.io/tbook-club/en/privacy/" />
+<lastmod>2026-12-21T11:23:21.393Z</lastmod>
 <changefreq>yearly</changefreq>
 <priority>0.3</priority>
 </url>
 <url>
 <loc>https://geekahmed.github.io/tbook-club/terms/</loc>
-<lastmod>2026-12-20T18:59:36.224Z</lastmod>
+<xhtml:link rel="alternate" hreflang="ar" href="https://geekahmed.github.io/tbook-club/terms/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://geekahmed.github.io/tbook-club/en/terms/" />
+<lastmod>2026-12-21T11:23:21.393Z</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://geekahmed.github.io/tbook-club/en/terms/</loc>
+<xhtml:link rel="alternate" hreflang="ar" href="https://geekahmed.github.io/tbook-club/terms/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://geekahmed.github.io/tbook-club/en/terms/" />
+<lastmod>2026-12-21T11:23:21.393Z</lastmod>
 <changefreq>yearly</changefreq>
 <priority>0.3</priority>
 </url>
