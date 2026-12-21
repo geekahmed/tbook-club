@@ -21,9 +21,10 @@
   --color-muted: #55604f;
   --color-walnut: #7a5233;
 
-  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-hand: var(--font-caveat), "Bradley Hand", "Segoe Print", cursive;
+  /* Latin family first, Arabic family second: mixed lines pick the right glyphs. */
+  --font-serif: var(--font-fraunces), var(--font-amiri), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-figtree), var(--font-plex-arabic), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-hand: var(--font-caveat), var(--font-aref), "Bradley Hand", "Segoe Print", cursive;
 }
 
 html {
@@ -71,6 +72,40 @@ article[id] {
 
 .font-serif {
   font-optical-sizing: auto;
+}
+
+/*
+  Arabic typography. Arabic letters join, so letter-spacing and italics would
+  break or distort them. Arabic also needs more line height than Latin, or the
+  dots and marks above and below the line get clipped and crowd each other.
+*/
+:lang(ar) {
+  letter-spacing: normal !important;
+}
+:lang(ar) .italic,
+:lang(ar) em {
+  font-style: normal;
+}
+:lang(ar) body {
+  line-height: 1.85;
+}
+:lang(ar) h1,
+:lang(ar) h2,
+:lang(ar) h3,
+:lang(ar) h4,
+:lang(ar) summary {
+  line-height: 1.45;
+}
+:lang(ar) h1 {
+  line-height: 1.35;
+}
+:lang(ar) .font-hand {
+  line-height: 1.5;
+}
+/* Latin-only spots (book titles, e-mail addresses) keep their natural look inside Arabic pages. */
+:lang(ar) [lang="en"] {
+  letter-spacing: normal;
+  line-height: 1.3;
 }
 
 /* Slightly lopsided "marker" underline used on a few headline words. */

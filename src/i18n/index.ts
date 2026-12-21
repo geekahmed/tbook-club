@@ -1,33 +1,34 @@
 import { en, type Messages } from "@/content/en";
+import { ar } from "@/content/ar";
 import { siteConfig } from "@/config/site";
+import { getPlan } from "@/config/plans";
+import { formatEgp } from "@/lib/format";
 import { defaultLocale, locales, type Locale } from "./config";
 
-const dictionaries: Record<Locale, Messages | null> = {
-  en,
-  // Arabic is not translated yet. Add `ar` here once src/content/ar.ts exists.
-  ar: null,
-};
+const dictionaries: Record<Locale, Messages> = { en, ar };
 
-const tokens: Record<string, string> = {
-  club: siteConfig.name,
-  fullName: siteConfig.fullName,
-};
+/** `{club}`, `{fullName}` and `{singlePrice}` are filled in everywhere, so a rename or a price change is one edit. */
+function tokensFor(locale: Locale): Record<string, string> {
+  return {
+    club: siteConfig.name,
+    fullName: locale === "ar" ? siteConfig.fullNameAr : siteConfig.fullName,
+    singlePrice: formatEgp(getPlan("single").price, locale),
+  };
+}
 
-/** Replace `{club}` and `{fullName}` everywhere so the brand name stays configurable. */
-function applyBrand<T>(value: T): T {
+function applyTokens<T>(value: T, tokens: Record<string, string>): T {
   if (typeof value === "string") {
-    return value.replace(/\{(club|fullName)\}/g, (_, key: string) => tokens[key] ?? "") as T;
+    return value.replace(/\{(club|fullName|singlePrice)\}/g, (_, key: string) => tokens[key] ?? "") as T;
   }
-  if (Array.isArray(value)) return value.map(applyBrand) as T;
+  if (Array.isArray(value)) return value.map((item) => applyTokens(item, tokens)) as T;
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, applyBrand(v)])) as T;
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, applyTokens(v, tokens)])) as T;
   }
   return value;
 }
 
 export function getMessages(locale: Locale = defaultLocale): Messages {
-  const dictionary = dictionaries[locale] ?? dictionaries[defaultLocale];
-  return applyBrand(dictionary as Messages);
+  return applyTokens(dictionaries[locale], tokensFor(locale));
 }
 
 export function getDirection(locale: Locale = defaultLocale) {

@@ -4,9 +4,11 @@ import { plans, savingsVersusMonthly, pricePerMonth, inclusions } from "@/config
 import { siteConfig } from "@/config/site";
 import { formatEgp } from "@/lib/format";
 import { fill } from "@/i18n";
+import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/content/en";
+import { formatNumber } from "@/lib/format";
 
-export function Membership({ copy }: { copy: Messages["membership"] }) {
+export function Membership({ copy, locale }: { copy: Messages["membership"]; locale: Locale }) {
   const single = plans.find((p) => p.id === "single")!;
   const regular = plans.filter((p) => p.id !== "single");
 
@@ -24,7 +26,7 @@ export function Membership({ copy }: { copy: Messages["membership"] }) {
           <div>
             <p className="font-hand text-2xl text-terracotta">{copy.singleTitle}</p>
             <h3 className="font-serif text-2xl font-semibold text-forest">
-              {copy.plans.single.name} <span className="text-terracotta">— {formatEgp(single.price)}</span>
+              {copy.plans.single.name} <span className="text-terracotta">— {formatEgp(single.price, locale)}</span>
             </h3>
             <p className="mt-2 max-w-2xl text-ink/85">{copy.plans.single.blurb}</p>
           </div>
@@ -42,16 +44,16 @@ export function Membership({ copy }: { copy: Messages["membership"] }) {
                 <h3 className="font-serif text-2xl font-semibold text-forest">{text.name}</h3>
                 <p className="mt-1 text-muted">{text.blurb}</p>
                 <p className="mt-5 font-serif text-5xl font-semibold leading-none text-forest">
-                  {new Intl.NumberFormat("en-US").format(plan.price)}
+                  {formatNumber(plan.price, locale)}
                   <span className="ms-2 text-xl font-medium text-terracotta">{copy.currency}</span>
                 </p>
                 <p className="mt-1 text-sm text-muted">{text.unit}</p>
                 {savings > 0 && (
                   <p className="mt-3 inline-block self-start bg-mustard/60 px-2 py-0.5 text-[0.93rem] font-semibold">
-                    {fill(copy.save, { amount: formatEgp(savings) })}
+                    {fill(copy.save, { amount: formatEgp(savings, locale) })}
                   </p>
                 )}
-                {perMonth && plan.months > 1 && <p className="mt-2 text-sm text-muted">{fill(copy.perMonth, { amount: formatEgp(perMonth) })}</p>}
+                {perMonth && plan.months > 1 && <p className="mt-2 text-sm text-muted">{fill(copy.perMonth, { amount: formatEgp(perMonth, locale) })}</p>}
                 <ul className="mt-5 flex-1 space-y-2 text-[0.97rem]">
                   {text.benefits.map((b) => (
                     <li key={b} className="flex gap-2.5">

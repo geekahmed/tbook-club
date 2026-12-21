@@ -8,6 +8,7 @@ import { useSubmit, firstErrors } from "./use-submit";
 import { registrationSchema, interestKeys, heardFromKeys } from "@/lib/validation";
 import { formatEgp } from "@/lib/format";
 import { plans, savingsVersusMonthly, type PlanId } from "@/config/plans";
+import { localePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/content/en";
 
 export const PLAN_EVENT = "tbc:choose-plan";
@@ -22,6 +23,7 @@ interface Props {
   whatsappHref: string | null;
   emailAddress: string | null;
   contactLabels: { whatsapp: string; email: string };
+  locale: Locale;
 }
 
 const emptyValues = {
@@ -40,7 +42,7 @@ const emptyValues = {
 
 type Step = 0 | 1 | 2;
 
-export function JoinFlow({ copy, forms, planCopy, pricingConfirmed, paymentsEnabled, saveTemplate, whatsappHref, emailAddress, contactLabels }: Props) {
+export function JoinFlow({ copy, forms, planCopy, pricingConfirmed, paymentsEnabled, saveTemplate, whatsappHref, emailAddress, contactLabels, locale }: Props) {
   const [step, setStep] = useState<Step>(0);
   const [v, setV] = useState(emptyValues);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
@@ -245,9 +247,9 @@ export function JoinFlow({ copy, forms, planCopy, pricingConfirmed, paymentsEnab
                   <span>
                     <span className="block font-semibold text-forest">{planName(plan.id)}</span>
                     <span className="block text-[0.95rem]">
-                      {formatEgp(plan.price)} <span className="text-muted">{planCopy[plan.id].unit}</span>
+                      {formatEgp(plan.price, locale)} <span className="text-muted">{planCopy[plan.id].unit}</span>
                     </span>
-                    {savings > 0 && <span className="block text-sm text-terracotta-deep">{saveTemplate.replace("{amount}", formatEgp(savings))}</span>}
+                    {savings > 0 && <span className="block text-sm text-terracotta-deep">{saveTemplate.replace("{amount}", formatEgp(savings, locale))}</span>}
                   </span>
                 </label>
               );
@@ -340,13 +342,13 @@ export function JoinFlow({ copy, forms, planCopy, pricingConfirmed, paymentsEnab
               {planName(selectedPlan.id)}
             </ReviewRow>
             <ReviewRow label={copy.review.price}>
-              <strong className="text-forest">{formatEgp(selectedPlan.price)}</strong> <span className="text-muted">{planCopy[selectedPlan.id].unit}</span>
+              <strong className="text-forest">{formatEgp(selectedPlan.price, locale)}</strong> <span className="text-muted">{planCopy[selectedPlan.id].unit}</span>
             </ReviewRow>
             <ReviewRow label={copy.review.details} onEdit={() => setStep(1)} editLabel={copy.review.edit}>
               <ul className="space-y-0.5">
                 <li>{v.fullName}</li>
-                <li dir="ltr" className="text-start">{v.email}</li>
-                <li dir="ltr" className="text-start">{v.whatsapp}</li>
+                <li><bdi dir="ltr">{v.email}</bdi></li>
+                <li><bdi dir="ltr">{v.whatsapp}</bdi></li>
                 <li>{v.profession}</li>
                 <li>{v.city}</li>
                 <li>{copy.heardFromOptions[v.heardFrom as keyof typeof copy.heardFromOptions]}</li>
@@ -376,11 +378,11 @@ export function JoinFlow({ copy, forms, planCopy, pricingConfirmed, paymentsEnab
               />
               <span>
                 {copy.fields.termsPrefix}{" "}
-                <Link href="/terms" className="font-semibold text-forest underline underline-offset-4" target="_blank">
+                <Link href={localePath(locale, "/terms/")} className="font-semibold text-forest underline underline-offset-4" target="_blank">
                   {copy.fields.termsLink}
                 </Link>{" "}
                 {copy.fields.termsAnd}{" "}
-                <Link href="/privacy" className="font-semibold text-forest underline underline-offset-4" target="_blank">
+                <Link href={localePath(locale, "/privacy/")} className="font-semibold text-forest underline underline-offset-4" target="_blank">
                   {copy.fields.privacyLink}
                 </Link>
                 .

@@ -19,17 +19,20 @@ export const eventTypes = [
 ] as const;
 export type EventType = (typeof eventTypes)[number];
 
+import type { Localized } from "@/i18n/localize";
+
+/** Text fields accept a plain string or `{ ar: "…", en: "…" }`. */
 export interface ClubEvent {
   id: string;
   type: EventType;
-  title: string;
-  description: string;
+  title: Localized;
+  description: Localized;
   /** ISO date, e.g. "2026-03-14". */
   date: string;
   /** Free text, e.g. "7:00 PM – 9:30 PM". */
-  time: string;
-  location: string;
-  host?: string;
+  time: Localized;
+  location: Localized;
+  host?: Localized;
   registrationUrl?: string;
 }
 

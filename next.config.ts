@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // The image optimiser needs a server. Photos should be resized before they are added.
   images: { unoptimized: true },
+  // Several root layouts (Arabic at /, English at /en/) need one shared 404 page.
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

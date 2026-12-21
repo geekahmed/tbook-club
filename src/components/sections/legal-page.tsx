@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/ui";
+import { localePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/content/en";
 
 type LegalCopy = { title: string; sections: { h: string; p: string[] }[] };
 
-export function LegalPage({ doc, banner, updated }: { doc: LegalCopy; banner: string; updated: string }) {
+export function LegalPage({ doc, banner, updated, backLabel, locale }: { doc: LegalCopy; banner: string; updated: string; backLabel: string; locale: Locale }) {
   return (
     <Container className="max-w-3xl py-16 sm:py-20">
       <p className="border-s-4 border-mustard bg-paper px-4 py-3 text-[0.97rem]">{banner}</p>
@@ -22,8 +23,8 @@ export function LegalPage({ doc, banner, updated }: { doc: LegalCopy; banner: st
           </section>
         ))}
       </div>
-      <Link href="/" className="mt-12 inline-block font-semibold text-forest underline underline-offset-4 hover:text-terracotta">
-        ← Back to the home page
+      <Link href={localePath(locale, "/")} className="mt-12 inline-block font-semibold text-forest underline underline-offset-4 hover:text-terracotta">
+        {backLabel}
       </Link>
     </Container>
   );

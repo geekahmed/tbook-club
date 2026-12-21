@@ -1,14 +1,17 @@
 /**
  * What a typical meeting looks like. Day, time, duration and venue are not
  * final: leave them as `null` until they are confirmed and the site will say
- * so. Step wording lives in `src/content/en.ts`, keyed by `id`.
+ * so. Step wording lives in `src/content/en.ts` and `ar.ts`, keyed by `id`.
  */
 
+import type { Localized } from "@/i18n/localize";
+
+/** Each value is a plain string or `{ ar: "…", en: "…" }`. */
 export const meetingDetails = {
-  day: null as string | null,
-  time: null as string | null,
-  duration: null as string | null,
-  venue: null as string | null,
+  day: null as Localized | null,
+  time: null as Localized | null,
+  duration: null as Localized | null,
+  venue: null as Localized | null,
 };
 
 export const meetingSteps = [

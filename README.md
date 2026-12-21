@@ -83,7 +83,7 @@ GitHub Pages only serves files, so:
 - There is no server code. Forms send to a backend you host separately (next section).
 - There are no custom HTTP response headers (for example Content-Security-Policy). If you need them, put the site behind a service such as Cloudflare in front of your custom domain.
 - Images are not resized automatically. Resize and compress photos before adding them to `public/photos/`.
-- The share image is the static file [`public/og.png`](public/og.png). Replace it to change how links look on WhatsApp and social media.
+- The share images are static files: [`public/og-ar.png`](public/og-ar.png) for the Arabic pages and [`public/og.png`](public/og.png) for English. Replace them to change how links look on WhatsApp and social media. Both are 1200×630.
 - The pricing, books, events and copy are built into the pages. To change them, edit the files below and push to `main`.
 
 ## Where to change things
@@ -97,7 +97,7 @@ GitHub Pages only serves files, so:
 | Events (empty on purpose) | [`src/config/events.ts`](src/config/events.ts) |
 | Meeting day, time, venue, step durations | [`src/config/meeting.ts`](src/config/meeting.ts) |
 | Founder and team (empty on purpose) | [`src/config/team.ts`](src/config/team.ts) |
-| All wording, FAQ, privacy and terms drafts | [`src/content/en.ts`](src/content/en.ts) |
+| All wording, FAQ, privacy and terms drafts | [`src/content/ar.ts`](src/content/ar.ts) (Arabic, default) and [`src/content/en.ts`](src/content/en.ts) (English) |
 
 The brand name is written as `{club}` / `{fullName}` in the copy, so renaming the club is a one-line change in `site.ts`.
 
@@ -181,13 +181,26 @@ The confirmation screen shows exactly what your backend reported, and nothing mo
 
 Create the checkout in your backend (it holds the gateway keys), return `checkoutUrl` and `paymentStatus: "pending"`, and confirm payment through the gateway's own webhook on your backend. The website only needs `PAYMENTS_ENABLED=true`.
 
-## Arabic and RTL
+## Arabic by default, English at `/en/`
 
-The foundations are in place: `lang` and `dir` are set from [`src/i18n/config.ts`](src/i18n/config.ts), all copy lives in one typed dictionary, and layouts use logical Tailwind utilities (`ms-`, `ps-`, `start-`, `text-start`) so they mirror correctly. To add Arabic, create `src/content/ar.ts` with the same shape as `en.ts`, register it in `src/i18n/index.ts`, move the app under `src/app/[locale]` (works with static export through `generateStaticParams`), and enable the locale in the config. Pick an Arabic font in the root layout.
+Arabic is the default language and lives at the root of the site (`/`, `/privacy/`, `/terms/`). English lives under `/en/`. Both are plain static pages, so GitHub Pages needs nothing special. A language link in the header switches between the two, search engines get `hreflang` links and a bilingual sitemap, and the 404 page is in Arabic.
+
+How it fits together:
+
+- **Copy.** [`src/content/ar.ts`](src/content/ar.ts) and [`src/content/en.ts`](src/content/en.ts) have the same shape. TypeScript fails the build if a key is missing in either. `{club}`, `{fullName}` and `{singlePrice}` are filled in from the config, so prices in sentences never go stale.
+- **Direction.** Each language has its own root layout ([`src/app/(ar)/layout.tsx`](src/app/(ar)/layout.tsx) and [`src/app/en/layout.tsx`](src/app/en/layout.tsx)) that sets `lang` and `dir`. Components use logical Tailwind utilities (`ms-`, `ps-`, `start-`, `text-start`), so layouts mirror by themselves.
+- **Fonts.** Each font stack lists a Latin family first and an Arabic one second (Amiri for headlines, IBM Plex Sans Arabic for text, Aref Ruqaa for the handwritten touches), so a line that mixes both, like "T-Book Club" inside Arabic text, picks the right glyphs. Arabic rules in [`globals.css`](src/app/globals.css) remove letter-spacing, which breaks joined letters, and add line height.
+- **Numbers.** Digits stay 0–9 in both languages so prices, phone numbers and dates match what people type. Change the locale strings in [`src/lib/format.ts`](src/lib/format.ts) to `ar-EG` if you prefer ٠١٢٣.
+- **Config text.** In `events.ts`, `team.ts` and `meeting.ts`, any text can be a plain string or `{ ar: "…", en: "…" }`. If a language is missing, the Arabic text is used.
+- **Share images.** `og-ar.png` for Arabic pages, `og.png` for English.
+
+To change the default back to English, swap `defaultLocale` in [`src/i18n/config.ts`](src/i18n/config.ts) and move the route folders to match. It is a small but real change, so ask a developer.
+
+To add a third language: add a content file, register it in `src/i18n/index.ts` and `config.ts`, and add a route folder with its own root layout next to `src/app/en`.
 
 ## Social sharing
 
-Open Graph and Twitter metadata are set in [`src/app/layout.tsx`](src/app/layout.tsx). The workflow sets `NEXT_PUBLIC_SITE_URL` for you, so share links point at the real address. The share image is `public/og.png` (1200×630). A sitemap and `robots.txt` are generated automatically.
+Open Graph and Twitter metadata are built in [`src/lib/metadata.ts`](src/lib/metadata.ts). The workflow sets `NEXT_PUBLIC_SITE_URL` for you, so share links point at the real address. The share images are `public/og-ar.png` and `public/og.png` (1200×630). A sitemap and `robots.txt` are generated automatically.
 
 ## Security notes
 

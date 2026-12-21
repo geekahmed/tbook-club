@@ -1,12 +1,14 @@
 import { Container, SectionHeading } from "@/components/ui/ui";
 import { meetingDetails, meetingSteps } from "@/config/meeting";
 import { fill } from "@/i18n";
+import type { Locale } from "@/i18n/config";
+import { localize } from "@/i18n/localize";
 import type { Messages } from "@/content/en";
 
-export function Meeting({ copy, common }: { copy: Messages["meeting"]; common: Messages["common"] }) {
+export function Meeting({ copy, common, locale }: { copy: Messages["meeting"]; common: Messages["common"]; locale: Locale }) {
   const detailRows = (["day", "time", "duration", "venue"] as const).map((key) => ({
     label: copy.details[key],
-    value: meetingDetails[key],
+    value: localize(meetingDetails[key] ?? undefined, locale) || null,
   }));
 
   return (

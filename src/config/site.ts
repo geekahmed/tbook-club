@@ -12,6 +12,8 @@ const env = (value: string | undefined) => (value && value.trim() !== "" ? value
 export const siteConfig = {
   name: "T-Book Club",
   fullName: "Tech Book Club",
+  /** Arabic name used in Arabic copy. The short brand name stays in Latin letters. */
+  fullNameAr: "نادي الكتب التقني",
   tagline: "Good books. Good conversations. Good company.",
   description:
     "A technical book club in Egypt. We read a book, talk about it over coffee, and spend time with people who like technology as much as we do.",

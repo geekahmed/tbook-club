@@ -1,10 +1,11 @@
 /**
  * English copy for the whole site.
  *
- * - `{club}` and `{fullName}` are replaced with the brand name from
- *   `src/config/site.ts`, so a rename is a one-line change.
- * - Arabic: create `ar.ts` with the same shape (`Messages`) and register it in
- *   `src/i18n/index.ts`.
+ * - `{club}`, `{fullName}` and `{singlePrice}` are replaced from
+ *   `src/config/site.ts` and `src/config/plans.ts`, so a rename or a price
+ *   change is a one-line edit.
+ * - Arabic is the default language: `ar.ts` must keep exactly this shape
+ *   (`Messages`), and TypeScript will tell you if a key is missing.
  * - Keep it plain. Short sentences, real details, no hype.
  */
 
@@ -28,6 +29,7 @@ export const en = {
     skip: "Skip to the main content",
     menuOpen: "Open menu",
     menuClose: "Close menu",
+    switchLabel: "Switch to Arabic",
     join: "Join the Club",
     items: [
       { label: "Home", href: "/" },
@@ -324,7 +326,7 @@ export const en = {
       interestsHint: "Pick any that apply.",
       heardFrom: "How did you hear about the club?",
       heardFromPlaceholder: "Choose one",
-      message: "Anything you'd like to tell us? (optional)",
+      message: "Anything you'd like to tell us?",
       terms: "I've read and accept the membership terms and the privacy policy.",
       termsPrefix: "I've read and accept the",
       termsLink: "membership terms",
@@ -417,7 +419,7 @@ export const en = {
       organisation: "Organisation name",
       contactPerson: "Contact person",
       email: "Email",
-      phone: "Phone or WhatsApp (optional)",
+      phone: "Phone or WhatsApp",
       location: "Location",
       type: "Type of facility or partnership",
       typePlaceholder: "Choose one",
@@ -468,7 +470,7 @@ export const en = {
       },
       {
         q: "Can I attend a single meeting?",
-        a: "Yes. A single meeting is 200 EGP, so you can see what the club is like first. Availability depends on the meeting and the capacity of the venue.",
+        a: "Yes. A single meeting is {singlePrice}, so you can see what the club is like first. Availability depends on the meeting and the capacity of the venue.",
         tbc: false,
       },
       {
@@ -573,6 +575,7 @@ export const en = {
     draftBanner:
       "Draft. This text still needs to be reviewed by a lawyer and finalised before launch.",
     updated: "Last updated: draft",
+    back: "Back to the home page",
     privacy: {
       title: "Privacy policy",
       sections: [

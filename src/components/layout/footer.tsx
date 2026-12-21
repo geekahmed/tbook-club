@@ -6,9 +6,11 @@ import { siteConfig } from "@/config/site";
 import { getPlan } from "@/config/plans";
 import { formatEgp } from "@/lib/format";
 import { fill } from "@/i18n";
+import { localePath, type Locale } from "@/i18n/config";
 import type { Messages } from "@/content/en";
 
-export function Footer({ copy, nav, common }: { copy: Messages["footer"]; nav: Messages["nav"]; common: Messages["common"] }) {
+export function Footer({ copy, nav, common, locale }: { copy: Messages["footer"]; nav: Messages["nav"]; common: Messages["common"]; locale: Locale }) {
+  const href = (path: string) => localePath(locale, path);
   return (
     <footer className="mt-24 bg-forest-deep text-cream">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -22,7 +24,7 @@ export function Footer({ copy, nav, common }: { copy: Messages["footer"]; nav: M
           <ul className="mt-3 space-y-2 text-[0.97rem]">
             {nav.items.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-mustard hover:underline underline-offset-4">
+                <Link href={href(item.href)} className="hover:text-mustard hover:underline underline-offset-4">
                   {item.label}
                 </Link>
               </li>
@@ -32,8 +34,8 @@ export function Footer({ copy, nav, common }: { copy: Messages["footer"]; nav: M
 
         <div>
           <h2 className="font-serif text-lg font-semibold text-mustard">{copy.membershipTitle}</h2>
-          <p className="mt-3 text-[0.97rem] text-cream/80">{fill(copy.membershipBody, { price: formatEgp(getPlan("single").price) })}</p>
-          <Link href="/#membership" className="mt-3 inline-block font-semibold underline underline-offset-4 hover:text-mustard">
+          <p className="mt-3 text-[0.97rem] text-cream/80">{fill(copy.membershipBody, { price: formatEgp(getPlan("single").price, locale) })}</p>
+          <Link href={href("/#membership")} className="mt-3 inline-block font-semibold underline underline-offset-4 hover:text-mustard">
             {copy.membershipLink}
           </Link>
         </div>
@@ -49,12 +51,12 @@ export function Footer({ copy, nav, common }: { copy: Messages["footer"]; nav: M
           <p>{fill(copy.rights, { year: new Date().getFullYear(), club: siteConfig.name })}</p>
           <ul className="flex gap-5">
             <li>
-              <Link href="/privacy" className="hover:text-mustard hover:underline underline-offset-4">
+              <Link href={href("/privacy/")} className="hover:text-mustard hover:underline underline-offset-4">
                 {copy.privacy}
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="hover:text-mustard hover:underline underline-offset-4">
+              <Link href={href("/terms/")} className="hover:text-mustard hover:underline underline-offset-4">
                 {copy.terms}
               </Link>
             </li>

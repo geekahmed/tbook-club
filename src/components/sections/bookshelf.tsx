@@ -2,7 +2,6 @@ import { Container, SectionHeading } from "@/components/ui/ui";
 import { BookCover } from "@/components/brand/book-cover";
 import { BookSuggestionForm } from "@/components/forms/simple-forms";
 import { books, type BookStatus } from "@/config/books";
-import { fill } from "@/i18n";
 import type { Messages } from "@/content/en";
 
 const statusStyle: Record<BookStatus, string> = {
@@ -28,8 +27,18 @@ export function Bookshelf({ copy, forms }: { copy: Messages["bookshelf"]; forms:
                 </div>
                 <article>
                   <p className={`inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${statusStyle[book.status]}`}>{copy.statuses[book.status]}</p>
-                  <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-forest">{book.title}</h3>
-                  <p className="text-sm text-muted">{fill(copy.byline, { authors: book.authors.join(", ") })}</p>
+                  <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-forest">
+                    <bdi lang="en" dir="ltr">
+                      {book.title}
+                    </bdi>
+                  </h3>
+                  <p className="text-sm text-muted">
+                    {copy.byline.split("{authors}")[0]}
+                    <bdi lang="en" dir="ltr">
+                      {book.authors.join(", ")}
+                    </bdi>
+                    {copy.byline.split("{authors}")[1]}
+                  </p>
                   {text && (
                     <>
                       <p className="mt-2 text-[0.97rem] text-ink/85">{text.intro}</p>

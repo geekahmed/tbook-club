@@ -2,9 +2,11 @@ import { Container, SectionHeading, ButtonLink, buttonClass } from "@/components
 import { EventRegisterForm } from "@/components/forms/simple-forms";
 import { events, eventTypes } from "@/config/events";
 import { formatDate, isUpcoming } from "@/lib/format";
+import { localize } from "@/i18n/localize";
+import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/content/en";
 
-export function Events({ copy, forms }: { copy: Messages["events"]; forms: Messages["forms"] }) {
+export function Events({ copy, forms, locale }: { copy: Messages["events"]; forms: Messages["forms"]; locale: Locale }) {
   const upcoming = events.filter((e) => isUpcoming(e.date)).sort((a, b) => a.date.localeCompare(b.date));
 
   return (
@@ -39,8 +41,8 @@ export function Events({ copy, forms }: { copy: Messages["events"]; forms: Messa
                 <article className="grid gap-6 border-2 border-forest bg-paper p-6 sm:p-8 md:grid-cols-[1fr_16rem]">
                   <div>
                     <p className="font-hand text-2xl text-terracotta">{copy.types[event.type]}</p>
-                    <h3 className="font-serif text-2xl font-semibold text-forest">{event.title}</h3>
-                    <p className="mt-2 text-ink/85">{event.description}</p>
+                    <h3 className="font-serif text-2xl font-semibold text-forest">{localize(event.title, locale)}</h3>
+                    <p className="mt-2 text-ink/85">{localize(event.description, locale)}</p>
                     {event.registrationUrl ? (
                       <a href={event.registrationUrl} className={buttonClass("primary", "mt-5")} rel="noopener noreferrer">
                         {copy.register}
@@ -50,10 +52,10 @@ export function Events({ copy, forms }: { copy: Messages["events"]; forms: Messa
                     )}
                   </div>
                   <dl className="space-y-2 text-[0.97rem]">
-                    <Row label={copy.fields.date} value={formatDate(event.date)} />
-                    <Row label={copy.fields.time} value={event.time} />
-                    <Row label={copy.fields.location} value={event.location} />
-                    {event.host && <Row label={copy.fields.host} value={event.host} />}
+                    <Row label={copy.fields.date} value={formatDate(event.date, locale)} />
+                    <Row label={copy.fields.time} value={localize(event.time, locale)} />
+                    <Row label={copy.fields.location} value={localize(event.location, locale)} />
+                    {event.host && <Row label={copy.fields.host} value={localize(event.host, locale)} />}
                   </dl>
                 </article>
               </li>

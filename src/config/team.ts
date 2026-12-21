@@ -3,13 +3,16 @@
  * their permission. Photos go in /public/photos.
  */
 
+import type { Localized } from "@/i18n/localize";
+
+/** Text fields accept a plain string or `{ ar: "…", en: "…" }`. */
 export interface TeamMember {
-  name: string;
-  role: string;
+  name: Localized;
+  role: Localized;
   /** Two or three friendly sentences, not a CV. */
-  bio: string;
-  photo?: { src: string; alt: string; width: number; height: number };
-  links?: { label: string; href: string }[];
+  bio: Localized;
+  photo?: { src: string; alt: Localized; width: number; height: number };
+  links?: { label: Localized; href: string }[];
 }
 
 export const team: readonly TeamMember[] = [];

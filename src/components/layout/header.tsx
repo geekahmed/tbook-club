@@ -4,9 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { buttonClass } from "@/components/ui/ui";
+import { locales, localePath, otherLocale, type Locale } from "@/i18n/config";
 import type { Messages } from "@/content/en";
 
-export function Header({ copy }: { copy: Messages["nav"] }) {
+export function Header({ copy, locale }: { copy: Messages["nav"]; locale: Locale }) {
+  const other = otherLocale(locale);
+  const href = (path: string) => localePath(locale, path);
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -33,7 +36,7 @@ export function Header({ copy }: { copy: Messages["nav"] }) {
         {copy.skip}
       </a>
       <div className="mx-auto flex h-[4.25rem] w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" className="text-forest" aria-label="T-Book Club">
+        <Link href={href("/")} className="text-forest" aria-label="T-Book Club">
           <Logo />
         </Link>
 
@@ -41,7 +44,7 @@ export function Header({ copy }: { copy: Messages["nav"] }) {
           <ul className="flex items-center gap-6 text-[0.95rem] font-medium">
             {copy.items.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="py-2 text-ink hover:text-terracotta">
+                <Link href={href(item.href)} className="py-2 text-ink hover:text-terracotta">
                   {item.label}
                 </Link>
               </li>
@@ -50,7 +53,16 @@ export function Header({ copy }: { copy: Messages["nav"] }) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link href="/#join" className={buttonClass("primary", "whitespace-nowrap max-[379px]:hidden !px-4 !py-2.5 !text-[0.92rem] sm:!px-5 sm:!text-[0.98rem]")}>
+          <Link
+            href={localePath(other, "/")}
+            lang={other}
+            hrefLang={other}
+            aria-label={copy.switchLabel}
+            className="rounded-md px-2 py-2 text-[0.95rem] font-semibold text-forest underline-offset-4 hover:text-terracotta hover:underline"
+          >
+            {locales[other].label}
+          </Link>
+          <Link href={href("/#join")} className={buttonClass("primary", "whitespace-nowrap max-[479px]:hidden !px-4 !py-2.5 !text-[0.92rem] sm:!px-5 sm:!text-[0.98rem]")}>
             {copy.join}
           </Link>
           <button
@@ -75,13 +87,13 @@ export function Header({ copy }: { copy: Messages["nav"] }) {
             <ul className="space-y-1">
               {copy.items.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} onClick={() => setOpen(false)} className="block rounded-md px-2 py-3 font-serif text-xl text-forest hover:bg-sand">
+                  <Link href={href(item.href)} onClick={() => setOpen(false)} className="block rounded-md px-2 py-3 font-serif text-xl text-forest hover:bg-sand">
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/#join" onClick={() => setOpen(false)} className={buttonClass("primary", "mt-4 w-full")}>
+            <Link href={href("/#join")} onClick={() => setOpen(false)} className={buttonClass("primary", "mt-4 w-full")}>
               {copy.join}
             </Link>
           </nav>
