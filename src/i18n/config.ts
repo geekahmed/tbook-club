@@ -10,6 +10,7 @@
  * with its own root layout next to `src/app/en`.
  */
 export const locales = {
+  // Written in Egyptian colloquial. The label stays "العربية" so it reads naturally to everyone.
   ar: { label: "العربية", dir: "rtl", ogLocale: "ar_EG" },
   en: { label: "English", dir: "ltr", ogLocale: "en_EG" },
 } as const;
